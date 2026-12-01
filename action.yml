@@ -1,0 +1,59 @@
+name: Deploy to Heaven
+description: Push one commit to a Heaven Computer with a git-only key, and wait until that commit is live.
+branding:
+  icon: upload-cloud
+  color: blue
+inputs:
+  ssh-key:
+    description: The private half of a git-only SSH key for the Computer (ssh-key add --computer COMPUTER --git-only). Keep it in an environment secret.
+    required: true
+  computer:
+    description: The Computer to deploy to.
+    required: true
+  path:
+    description: The repository on the Computer that the push deploys.
+    default: app
+  branch:
+    description: The branch of that repository that runs.
+    default: main
+  sha:
+    description: The commit to deploy, the one your tests passed.
+    default: ${{ github.sha }}
+  host:
+    description: Heaven's address.
+    default: heaven.dev
+  known-hosts:
+    description: The known_hosts line that pins the host's SSH key. Without it, heaven.dev's key, which this action carries.
+    default: ''
+  force:
+    description: Push even when the commit does not follow the one on the Computer, as after a rewritten history.
+    default: 'false'
+  timeout:
+    description: Seconds to wait for the deploy to end.
+    default: '1200'
+outputs:
+  state:
+    description: How the deploy ended, as Heaven says (live, failed, replaced, held, superseded, interrupted), or unavailable on a Computer from before deploys.
+    value: ${{ steps.deploy.outputs.state }}
+  sha:
+    description: The commit deployed.
+    value: ${{ steps.deploy.outputs.sha }}
+  url:
+    description: The website's address, set only when the commit is live and the website is public.
+    value: ${{ steps.deploy.outputs.url }}
+runs:
+  using: composite
+  steps:
+    - id: deploy
+      shell: bash
+      run: bash "$GITHUB_ACTION_PATH/deploy.sh"
+      env:
+        HEAVEN_SSH_KEY: ${{ inputs.ssh-key }}
+        HEAVEN_COMPUTER: ${{ inputs.computer }}
+        HEAVEN_PATH: ${{ inputs.path }}
+        HEAVEN_BRANCH: ${{ inputs.branch }}
+        HEAVEN_SHA: ${{ inputs.sha }}
+        HEAVEN_HOST: ${{ inputs.host }}
+        HEAVEN_KNOWN_HOSTS: ${{ inputs.known-hosts }}
+        HEAVEN_FORCE: ${{ inputs.force }}
+        HEAVEN_TIMEOUT: ${{ inputs.timeout }}
