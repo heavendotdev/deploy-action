@@ -39,7 +39,7 @@ The step pushes the commit over SSH with a key that can only push to that one Co
      test:
        runs-on: ubuntu-latest
        steps:
-         - uses: actions/checkout@v4
+         - uses: actions/checkout@v7
          - run: make test
      deploy:
        needs: test
@@ -51,7 +51,7 @@ The step pushes the commit over SSH with a key that can only push to that one Co
          group: production
          cancel-in-progress: false
        steps:
-         - uses: actions/checkout@v4
+         - uses: actions/checkout@v7
            with:
              fetch-depth: 0
              persist-credentials: false

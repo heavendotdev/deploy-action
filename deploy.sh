@@ -231,6 +231,12 @@ if [ "$state" = live ] && [ "$live" != "$sha" ]; then
 fi
 output state "$state"
 output sha "$sha"
+# A push git refused, as it refuses one that is no fast-forward of the
+# Computer's branch (after a rewritten history), moved nothing, so Heaven
+# knows no deploy of the commit: say why, which git says only in its hints.
+if [ "$state" = unknown ] && [ "$push_status" -ne 0 ] && grep -q $'^!\t[^\t]*\t\\[rejected\\] ' "$dir/push"; then
+  fail "The push was refused, so nothing was deployed: $sha is not a fast-forward of $branch on $computer. After a rewritten history, such as an amend or a rebase, set force: true."
+fi
 if [ "$state" != live ]; then
   echo "The deploy's log:"
   logs=$(within "$dir/ssh" "$target" "heaven-deploy logs '$path' $sha" 2>&1 || true)
