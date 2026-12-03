@@ -1,8 +1,8 @@
 name: Deploy to Heaven
 description: Push one commit to a Heaven Computer with a git-only key, and wait until that commit is live.
 branding:
-  icon: upload-cloud
-  color: blue
+  icon: aperture
+  color: black
 inputs:
   ssh-key:
     description: The private half of a git-only SSH key for the Computer (ssh-key add --computer COMPUTER --git-only). Keep it in an environment secret.
