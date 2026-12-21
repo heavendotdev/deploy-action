@@ -6,12 +6,14 @@
 
 ## Build and test with GitHub Actions
 
+Before moving a workflow, [estimate its monthly runner cost](https://heaven.dev/use-cases/github-actions) using the number of jobs, their duration and the runner size.
+
 1. Connect your private repository to a funded [Heaven project](https://heaven.dev/projects) with [Heaven Runtime CI](https://github.com/apps/heaven-runtime-ci). A project owner should review the repository and runner settings.
 2. Copy the **runs-on** value shown for that repository into the build job of your existing workflow. Keep your checkout, build and test steps. Remove the v1 deploy step from the new workflow.
 3. Upload the [artifacts](https://heaven.dev/docs/files#runners) you want to keep before the job ends. Each job gets a fresh runner and its local disk is discarded.
 4. Send any production release to a separately configured deployment target. Verify the release before retiring the old workflow.
 
-See [usage pricing](https://heaven.dev/docs/spending) and the [sandbox quickstart](https://heaven.dev/docs/getting-started).
+For pull request reviews, [share a private preview](https://heaven.dev/use-cases/app-previews) from a separate sandbox so the link stays available after the runner exits. See [usage pricing](https://heaven.dev/docs/spending) and the [sandbox quickstart](https://heaven.dev/docs/getting-started).
 
 ## Existing v1 workflows
 
