@@ -2,7 +2,7 @@
 
 > **Legacy action.** Version 1 pushes to a Computer on the previous Heaven service. It requires that service’s SSH deployment protocol. Do not configure it for a new project or supply a project API key as the SSH key.
 
-[Heaven](https://heaven.dev) now provides fast, reliable, and cheap sandboxes for coding agents. A sandbox can build and test a commit and serve a [web preview](https://heaven.dev/docs/previews) while it runs. Closing a shell leaves the sandbox running. A preview expires and is unsuitable as a production deployment target.
+[Heaven](https://heaven.dev) now provides fast, cheap, and reliable sandboxes for coding agents. A sandbox can build and test a commit and serve a [web preview](https://heaven.dev/docs/previews) while it runs. Closing a shell leaves the sandbox running. A preview expires and is unsuitable as a production deployment target.
 
 ## Build and test with GitHub Actions
 
